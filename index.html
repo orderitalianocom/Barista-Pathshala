@@ -84,8 +84,6 @@ header{position:sticky;top:0;z-index:20;background:#08070be8;backdrop-filter:blu
 .chapter-item.open .topics{display:block}
 .topics li{position:relative;padding:4px 0 4px 16px;font-size:12px;color:var(--muted)}
 .topics li:before{content:"";position:absolute;left:0;top:13px;width:5px;height:5px;border-radius:50%;background:linear-gradient(var(--purple2),var(--pink))}
-.read-link{display:inline-block;margin:0 0 14px 36px;padding:8px 16px;border-radius:20px;background:linear-gradient(100deg,#5935f5,#804cff);color:#fff;font-size:12px;font-weight:700}
-.chapter-item:not(.open) .read-link{display:none}
 .approach{max-width:900px;margin:auto;display:grid;grid-template-columns:1.1fr .9fr;gap:20px;align-items:stretch}
 .approach-copy,.approach-card{background:linear-gradient(145deg,var(--panel),#0d0b11);border:1px solid var(--line);border-radius:22px;padding:28px}
 .approach-copy p,.approach-card p{color:var(--muted);font-size:14px;margin-top:12px}
@@ -225,16 +223,15 @@ curriculum.forEach((section,index)=>{
  section.chapters.forEach(ch=>{
   chapterNumber++;
   const item=document.createElement("div");item.className="chapter-item";
-  const row=document.createElement("button");row.type="button";row.className="chapter";row.setAttribute("aria-expanded","false");
+  const row=document.createElement("button");row.type="button";row.className="chapter";if(!ch.page)row.setAttribute("aria-expanded","false");
   const no=document.createElement("span");no.className="chapter-no";no.textContent=String(chapterNumber).padStart(2,"0");
   const title=document.createElement("span");title.className="chapter-name";title.textContent=ch.name;
   const arrow=document.createElement("i");arrow.className="fa-solid fa-chevron-right chapter-arrow";
   row.append(no,title,arrow);
   const topics=document.createElement("ul");topics.className="topics";
   ch.topics.forEach(t=>{const li=document.createElement("li");li.textContent=t;topics.appendChild(li)});
-  row.addEventListener("click",()=>{const open=item.classList.toggle("open");row.setAttribute("aria-expanded",String(open))});
+  row.addEventListener("click",()=>{if(ch.page){location.href=ch.page;return}const open=item.classList.toggle("open");row.setAttribute("aria-expanded",String(open))});
   item.append(row,topics);
-  if(ch.page){const link=document.createElement("a");link.className="read-link";link.href=ch.page;link.textContent="সম্পূর্ণ অধ্যায় পড়ুন →";item.appendChild(link)}
   list.appendChild(item);
  });
  card.append(head,list);grid.appendChild(card);

@@ -161,8 +161,8 @@ footer{border-top:1px solid var(--line);padding:25px 0;color:#77717f;font-size:1
       <p style="margin-top:12px">লক্ষ্য শুধু কফি বানানো শেখা নয়—কফি বোঝা, সঠিকভাবে কাজ করা এবং প্রতিটি কাপে ধারাবাহিক মান নিশ্চিত করতে শেখা।</p>
     </div>
     <div class="stats">
-      <div class="stat"><strong>03</strong><span>Learning Sections</span></div>
-      <div class="stat"><strong>12</strong><span>Core Chapters</span></div>
+      <div class="stat"><strong>04</strong><span>Learning Sections</span></div>
+      <div class="stat"><strong>13</strong><span>Core Chapters</span></div>
       <div class="stat"><strong>01</strong><span>Learning Journey</span></div>
     </div>
   </div>
@@ -184,7 +184,7 @@ footer{border-top:1px solid var(--line);padding:25px 0;color:#77717f;font-size:1
     <div class="section-head"><div class="pill-title">Our Learning Path</div><h2>Learn. Practice. Improve.</h2></div>
     <div class="approach">
       <div class="approach-copy"><h3>Knowledge is the foundation.</h3><p>একজন দক্ষ বারিস্তা শুধু রেসিপি অনুসরণ করেন না। তিনি কফি বোঝেন, Espresso Extraction নিয়ন্ত্রণ করেন, স্বাদ মূল্যায়ন করেন এবং প্রতিটি পরিবেশনায় Consistency বজায় রাখেন।</p></div>
-      <div class="approach-card"><h3>Coming step by step</h3><p>এখন এখানে ৩টি Section ও ১২টি Chapter-এর কাঠামো দেওয়া হয়েছে। পরবর্তীতে প্রতিটি অধ্যায়ের বিস্তারিত Lesson, Practical Guide এবং Assessment যোগ করা হবে।</p></div>
+      <div class="approach-card"><h3>Coming step by step</h3><p>এখন এখানে ৪টি Section ও ১৩টি Chapter-এর কাঠামো দেওয়া হয়েছে। পরবর্তীতে প্রতিটি অধ্যায়ের বিস্তারিত Lesson, Practical Guide এবং Assessment যোগ করা হবে।</p></div>
     </div>
   </div>
 </section>
@@ -210,6 +210,9 @@ const curriculum=[
   {name:"Espresso Preparation",page:"chapter-10.html",topics:["Coffee Grinding","Dosing","Distribution","Tamping","Portafilter Locking","Espresso Extraction","Shot Timing","Espresso Serving"]},
   {name:"Espresso Calibration",page:"chapter-11.html",topics:["Coffee Calibration কী?","Grind Size Adjustment","Dose Adjustment","Yield Adjustment","Extraction Time Control","Under Extraction","Over Extraction","Balanced Extraction","Brew Ratio Adjustment"]},
   {name:"Espresso Quality Control",topics:["Espresso Taste Testing","Espresso Consistency","Channeling কী?","Uneven Extraction","Espresso Troubleshooting","ভালো Espresso চেনার উপায়","প্রতিদিন Espresso Quality Check"]}
+ ]},
+ {title:"Milk Science & Steaming",bn:"দুধের বিজ্ঞান ও স্টিমিং",chapters:[
+  {name:"Milk Steaming",topics:["Milk Steaming কী","Steam Wand-এর পরিচিতি","Milk Pitcher ব্যবহার","Stretching Phase","Texturing Phase","Microfoam তৈরি","Milk Temperature","Milk Texture","Milk Swirling","সঠিকভাবে দুধ স্টিম করার ধাপ","Milk Steaming-এর সাধারণ ভুল"]}
  ]}
 ];
 const grid=document.getElementById("roadmapGrid");
@@ -217,7 +220,7 @@ let chapterNumber=0;
 curriculum.forEach((section,index)=>{
  const card=document.createElement("article");card.className="module fade";
  const head=document.createElement("div");head.className="module-head";
- head.innerHTML=`<div class="module-num">${String(index+1).padStart(2,"0")}</div><div class="module-title"><div class="eyebrow">SECTION ${String(index+1).padStart(2,"0")}</div><h3></h3><div class="module-bn"></div></div><div class="module-count">${section.chapters.length} CHAPTERS</div>`;
+ head.innerHTML=`<div class="module-num">${String(index+1).padStart(2,"0")}</div><div class="module-title"><div class="eyebrow">SECTION ${String(index+1).padStart(2,"0")}</div><h3></h3><div class="module-bn"></div></div><div class="module-count">${section.chapters.length} ${section.chapters.length===1?"CHAPTER":"CHAPTERS"}</div>`;
  head.querySelector("h3").textContent=section.title;head.querySelector(".module-bn").textContent=section.bn;
  const list=document.createElement("div");list.className="chapter-list";
  section.chapters.forEach(ch=>{

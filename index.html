@@ -201,10 +201,10 @@ curriculum.forEach((section,index)=>{
  const list=document.createElement("div");list.className="chapter-list";
  section.chapters.forEach(name=>{
   chapterNumber++;
-  const row=document.createElement("div");row.className="chapter soon";
+  const row=document.createElement("div");row.className="chapter";
   const no=document.createElement("span");no.className="chapter-no";no.textContent=String(chapterNumber).padStart(2,"0");
   const title=document.createElement("span");title.className="chapter-name";title.textContent=name;
-  const arrow=document.createElement("i");arrow.className="fa-solid fa-lock chapter-arrow";arrow.setAttribute("aria-label","Content coming soon");
+  const arrow=document.createElement("i");arrow.className="fa-solid fa-arrow-right chapter-arrow";
   row.append(no,title,arrow);list.appendChild(row);
  });
  card.append(head,list);grid.appendChild(card);

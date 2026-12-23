@@ -59,7 +59,7 @@ header{position:sticky;top:0;z-index:20;background:#08070be8;backdrop-filter:blu
 .stat strong{display:block;font:700 28px "Space Grotesk";background:linear-gradient(100deg,var(--purple2),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
 .stat span{font-size:11px;color:var(--muted);letter-spacing:.7px;text-transform:uppercase}
 #roadmap{background:radial-gradient(ellipse at 50% 0%,#28134433,transparent 48%)}
-.roadmap-grid{display:grid;grid-template-columns:1fr 1fr;gap:17px;max-width:1000px;margin:auto}
+.roadmap-grid{display:grid;grid-template-columns:1fr 1fr;gap:17px;max-width:1000px;margin:auto;align-items:start}
 .module{background:linear-gradient(145deg,var(--panel),#0d0b11);border:1px solid var(--line);border-radius:20px;overflow:hidden;transition:.22s;position:relative}
 .module:hover{transform:translateY(-4px);border-color:#6842ff99;box-shadow:0 12px 35px #6842ff18}
 .module:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(var(--purple),var(--pink))}
@@ -71,14 +71,19 @@ header{position:sticky;top:0;z-index:20;background:#08070be8;backdrop-filter:blu
 .module-bn{color:var(--muted);font-size:12px;margin-top:5px}
 .module-count{font-size:10px;font-weight:700;color:#ff79a9;background:#ff397f13;border:1px solid #ff397f55;border-radius:20px;padding:5px 9px;white-space:nowrap}
 .chapter-list{padding:0 22px 15px}
-.chapter{display:flex;align-items:center;gap:11px;padding:10px 0;border-top:1px solid #2a2532a8;color:#d6d1dc;font-size:13px}
+.chapter-item{border-top:1px solid #2a2532a8}
+.chapter{display:flex;align-items:center;gap:11px;padding:10px 0;width:100%;background:none;border:0;text-align:left;cursor:pointer;color:#d6d1dc;font-size:13px}
 .chapter-no{width:25px;height:25px;flex:none;display:grid;place-items:center;border-radius:8px;background:#1b1725;color:var(--purple2);font-size:10px;font-weight:700}
 .chapter-name{flex:1}
 .chapter-arrow{color:#716b7b;font-size:11px;transition:.2s}
 .chapter:hover .chapter-name{color:#fff}
 .chapter:hover .chapter-arrow{color:var(--pink);transform:translateX(3px)}
-.chapter.soon{cursor:default}
-.chapter.soon:hover .chapter-name{color:#d6d1dc}
+.chapter-item.open .chapter-name{color:#fff}
+.chapter-item.open .chapter-arrow{color:var(--pink);transform:rotate(90deg)}
+.topics{display:none;list-style:none;padding:2px 0 12px 36px}
+.chapter-item.open .topics{display:block}
+.topics li{position:relative;padding:4px 0 4px 16px;font-size:12px;color:var(--muted)}
+.topics li:before{content:"";position:absolute;left:0;top:13px;width:5px;height:5px;border-radius:50%;background:linear-gradient(var(--purple2),var(--pink))}
 .approach{max-width:900px;margin:auto;display:grid;grid-template-columns:1.1fr .9fr;gap:20px;align-items:stretch}
 .approach-copy,.approach-card{background:linear-gradient(145deg,var(--panel),#0d0b11);border:1px solid var(--line);border-radius:22px;padding:28px}
 .approach-copy p,.approach-card p{color:var(--muted);font-size:14px;margin-top:12px}
@@ -120,6 +125,7 @@ footer{border-top:1px solid var(--line);padding:25px 0;color:#77717f;font-size:1
  .module-count{font-size:9px;padding:4px 7px}
  .chapter-list{padding:0 17px 12px}
  .chapter{font-size:12px}
+ .topics{padding-left:30px}
  .approach-copy,.approach-card{padding:23px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.fade{opacity:1;transform:none;transition:none}*{transition:none!important}}
@@ -187,9 +193,24 @@ footer{border-top:1px solid var(--line);padding:25px 0;color:#77717f;font-size:1
 
 <script>
 const curriculum=[
- {title:"Coffee Fundamentals",bn:"কফির প্রাথমিক জ্ঞান",chapters:["Introduction to Coffee","Types of Coffee Beans","Coffee Processing","Coffee Roasting","Coffee Taste & Aroma"]},
- {title:"Coffee Equipment",bn:"কফি তৈরির যন্ত্রপাতি পরিচিতি ও ব্যবহার",chapters:["Barista Tools পরিচিতি","Espresso Machine","Coffee Grinder"]},
- {title:"Espresso Mastery",bn:"সবচেয়ে গুরুত্বপূর্ণ পর্ব",chapters:["Espresso Basics","Espresso Preparation","Espresso Calibration","Espresso Quality Control"]}
+ {title:"Coffee Fundamentals",bn:"কফির প্রাথমিক জ্ঞান",chapters:[
+  {name:"Introduction to Coffee",topics:["কফি কী?","কফির ইতিহাস","কফি কীভাবে তৈরি হয়?","Coffee Cherry কী?","Coffee Plant সম্পর্কে ধারণা"]},
+  {name:"Types of Coffee Beans",topics:["Arabica Coffee","Robusta Coffee","Liberica Coffee","Excelsa Coffee","চার ধরনের কফির পার্থক্য"]},
+  {name:"Coffee Processing",topics:["Washed Process","Natural Process","Honey Process","Anaerobic Process","Processing-এর কারণে কফির স্বাদের পরিবর্তন"]},
+  {name:"Coffee Roasting",topics:["Green Coffee Beans","Light Roast","Medium Roast","Dark Roast","Roasting Process","Roast Level অনুযায়ী স্বাদের পার্থক্য"]},
+  {name:"Coffee Taste & Aroma",topics:["Acidity","Sweetness","Bitterness","Body","Aroma","Aftertaste","Coffee Cupping"]}
+ ]},
+ {title:"Coffee Equipment",bn:"কফি তৈরির যন্ত্রপাতি পরিচিতি ও ব্যবহার",chapters:[
+  {name:"Barista Tools পরিচিতি",topics:["Espresso Machine","Coffee Grinder","Portafilter","Tamper","Distributor","Dosing Cup","Milk Pitcher","Knock Box","Digital Scale","Thermometer","Cleaning Brush"]},
+  {name:"Espresso Machine",topics:["Espresso Machine কী?","Group Head","Portafilter Basket","Steam Wand","Boiler","Pressure Gauge","Hot Water Outlet","Machine চালু ও বন্ধ করার নিয়ম","Machine Cleaning"]},
+  {name:"Coffee Grinder",topics:["Coffee Grinder কী?","Grinder কীভাবে কাজ করে?","Burr Grinder","Blade Grinder","Fine Grinding","Medium Grinding","Coarse Grinding","Grind Size Adjustment","Grinder Calibration"]}
+ ]},
+ {title:"Espresso Mastery",bn:"সবচেয়ে গুরুত্বপূর্ণ পর্ব",chapters:[
+  {name:"Espresso Basics",topics:["Espresso কী?","Espresso কীভাবে তৈরি হয়?","Single Shot","Double Shot","Espresso Dose","Espresso Yield","Extraction Time","Crema কী?","Brew Ratio"]},
+  {name:"Espresso Preparation",topics:["Coffee Grinding","Dosing","Distribution","Tamping","Portafilter Locking","Espresso Extraction","Shot Timing","Espresso Serving"]},
+  {name:"Espresso Calibration",topics:["Coffee Calibration কী?","Grind Size Adjustment","Dose Adjustment","Yield Adjustment","Extraction Time Control","Under Extraction","Over Extraction","Balanced Extraction","Brew Ratio Adjustment"]},
+  {name:"Espresso Quality Control",topics:["Espresso Taste Testing","Espresso Consistency","Channeling কী?","Uneven Extraction","Espresso Troubleshooting","ভালো Espresso চেনার উপায়","প্রতিদিন Espresso Quality Check"]}
+ ]}
 ];
 const grid=document.getElementById("roadmapGrid");
 let chapterNumber=0;
@@ -199,13 +220,18 @@ curriculum.forEach((section,index)=>{
  head.innerHTML=`<div class="module-num">${String(index+1).padStart(2,"0")}</div><div class="module-title"><div class="eyebrow">SECTION ${String(index+1).padStart(2,"0")}</div><h3></h3><div class="module-bn"></div></div><div class="module-count">${section.chapters.length} CHAPTERS</div>`;
  head.querySelector("h3").textContent=section.title;head.querySelector(".module-bn").textContent=section.bn;
  const list=document.createElement("div");list.className="chapter-list";
- section.chapters.forEach(name=>{
+ section.chapters.forEach(ch=>{
   chapterNumber++;
-  const row=document.createElement("div");row.className="chapter";
+  const item=document.createElement("div");item.className="chapter-item";
+  const row=document.createElement("button");row.type="button";row.className="chapter";row.setAttribute("aria-expanded","false");
   const no=document.createElement("span");no.className="chapter-no";no.textContent=String(chapterNumber).padStart(2,"0");
-  const title=document.createElement("span");title.className="chapter-name";title.textContent=name;
-  const arrow=document.createElement("i");arrow.className="fa-solid fa-arrow-right chapter-arrow";
-  row.append(no,title,arrow);list.appendChild(row);
+  const title=document.createElement("span");title.className="chapter-name";title.textContent=ch.name;
+  const arrow=document.createElement("i");arrow.className="fa-solid fa-chevron-right chapter-arrow";
+  row.append(no,title,arrow);
+  const topics=document.createElement("ul");topics.className="topics";
+  ch.topics.forEach(t=>{const li=document.createElement("li");li.textContent=t;topics.appendChild(li)});
+  row.addEventListener("click",()=>{const open=item.classList.toggle("open");row.setAttribute("aria-expanded",String(open))});
+  item.append(row,topics);list.appendChild(item);
  });
  card.append(head,list);grid.appendChild(card);
 });

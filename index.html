@@ -129,17 +129,9 @@ footer{border-top:1px solid var(--line);padding:25px 0;color:#77717f;font-size:1
 .topics li>a:before,.topics li>span:before{content:"";width:7px;height:7px;flex:none;border-radius:50%;background:#ff397f}
 .topics li>a:after{content:"›";margin-left:auto;color:#9878ff;font-size:22px;line-height:1}
 .topics{padding-left:0}
-.lang-switch{position:fixed;top:18px;left:14px;z-index:30;display:flex;gap:2px;padding:4px;border-radius:30px;background:rgba(19,16,25,.94);border:1px solid var(--line);box-shadow:0 6px 20px #0008}
-.lang-switch button{border:0;background:none;color:var(--muted);font-size:12px;font-weight:700;padding:6px 12px;border-radius:20px;cursor:pointer}
-.lang-switch button.active{background:linear-gradient(100deg,#5935f5,#804cff);color:#fff}
-@media(max-width:800px){.lang-switch{top:14px}}
 </style>
 </head>
 <body>
-<div class="lang-switch notranslate" translate="no" role="group" aria-label="Language">
-  <button type="button" id="langOriginal" class="active" aria-pressed="true">Original</button>
-  <button type="button" id="langEnglish" aria-pressed="false">English</button>
-</div>
 <header>
   <div class="container nav">
     <nav class="nav-links" id="navLinks">
@@ -262,14 +254,6 @@ const menuBtn=document.getElementById("menuBtn"),navLinks=document.getElementByI
 menuBtn.addEventListener("click",()=>{const open=navLinks.classList.toggle("open");menuBtn.setAttribute("aria-expanded",String(open));menuBtn.innerHTML=open?'<i class="fa-solid fa-xmark"></i>':'<i class="fa-solid fa-bars"></i>'});
 navLinks.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{navLinks.classList.remove("open");menuBtn.setAttribute("aria-expanded","false");menuBtn.innerHTML='<i class="fa-solid fa-bars"></i>'}));
 if("IntersectionObserver"in window){const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add("visible");observer.unobserve(e.target)}}),{threshold:.07});document.querySelectorAll(".fade").forEach(el=>observer.observe(el))}else{document.querySelectorAll(".fade").forEach(el=>el.classList.add("visible"))}
-// Original | English: English opens the site through Google Translate, so every page you visit stays translated
-(function(){
- const original=document.getElementById("langOriginal"),english=document.getElementById("langEnglish");
- const translated=location.hostname.endsWith(".translate.goog");
- if(translated){english.classList.add("active");original.classList.remove("active");english.setAttribute("aria-pressed","true");original.setAttribute("aria-pressed","false")}
- english.addEventListener("click",()=>{if(translated)return;location.href="https://orderitalianocom-github-io.translate.goog"+location.pathname+"?_x_tr_sl=auto&_x_tr_tl=en&_x_tr_hl=en"+location.hash});
- original.addEventListener("click",()=>{if(!translated)return;location.href="https://orderitalianocom.github.io"+location.pathname+location.hash});
-})();
 </script>
 </body>
 </html>

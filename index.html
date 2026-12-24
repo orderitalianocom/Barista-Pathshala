@@ -220,6 +220,7 @@ const curriculum=[
   {name:"Milk Science & Steaming",page:"chapter-13.html",topics:["দুধ কেন ফোম হয় (Protein, Fat, Lactose-এর ভূমিকা)","দুধের ধরন: Whole, Low Fat, Skimmed, Lactose-Free, Soy, Almond, Oat","কোন দুধে ফোম কেমন হয়","Milk Allergy ও নিরাপত্তা","Steam Wand ও Milk Pitcher-এর ব্যবহার (পরিষ্কার করা সহ)","দুধ স্টিম করার ধাপ: Stretching, Texturing, Swirling","Microfoam, Texture ও Temperature","সাধারণ ভুল ও সমাধান"]}
  ]},
  {title:"Coffee Recipes",bn:"কফি ও পানীয়ের রেসিপি",chapters:[
+  {name:"Coffee Ratio",page:"chapter-ratio.html",guide:true,topics:["Ratio কী?","Ratio কেন দরকার?","Ratio কীভাবে বের করবে?","পানি কত লাগবে?","Coffee কত লাগবে?","Espresso Brew Ratio","Filter Coffee Ratio","Iced ও Cold Brew Ratio","Ratio বদলালে কী হয়?","নিজে Practice করো"]},
   {name:"Hot Coffee Recipes",page:"chapter-14.html",topics:["V60","Espresso","Espresso Macchiato","Café Latte","Cappuccino","Spanish Latte","Flat White","Cortado","Americano","Lungo","Mocha","White Mocha","Hot Chocolate","Red Eye","Black Eye","Coffee of the Day","Arabic Coffee","French Press Coffee","Turkish Coffee"]},
   {name:"Cold Coffee Recipes",page:"chapter-15.html",topics:["Iced V60","Iced Latte","Iced Spanish Latte","Iced Americano","Iced Shaken White Mocha","Iced White Mocha","Iced Mocha","Chocolate Frappé","Caramel Frappé","Mocha Frappé","Iced Red Eye","Iced Black Eye","Cold Brew"]},
   {name:"Mojito Recipes",topics:["Classic Mojito","Strawberry Mojito","Blackberry Mojito","Blueberry Mojito","Raspberry Mojito","Passion Fruit Mojito"]}
@@ -239,10 +240,10 @@ curriculum.forEach((section,index)=>{
  head.querySelector("h3").textContent=section.title;head.querySelector(".module-bn").textContent=section.bn;
  const list=document.createElement("div");list.className="chapter-list";
  section.chapters.forEach(ch=>{
-  chapterNumber++;
+  if(!ch.guide)chapterNumber++;
   const item=document.createElement("div");item.className="chapter-item";
   const row=document.createElement("button");row.type="button";row.className="chapter";row.setAttribute("aria-expanded","false");
-  const no=document.createElement("span");no.className="chapter-no";no.textContent=String(chapterNumber).padStart(2,"0");
+  const no=document.createElement("span");no.className="chapter-no";no.textContent=ch.guide?"★":String(chapterNumber).padStart(2,"0");
   const title=document.createElement("span");title.className="chapter-name";title.textContent=ch.name;
   const arrow=document.createElement("i");arrow.className="fa-solid fa-chevron-right chapter-arrow";
   row.append(no,title,arrow);

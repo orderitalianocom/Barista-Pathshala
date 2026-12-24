@@ -27,11 +27,3 @@ const menuBtn=document.getElementById("menuBtn"),navLinks=document.getElementByI
 menuBtn.addEventListener("click",()=>{const open=navLinks.classList.toggle("open");menuBtn.setAttribute("aria-expanded",String(open));menuBtn.innerHTML=open?'<i class="fa-solid fa-xmark"></i>':'<i class="fa-solid fa-bars"></i>'});
 navLinks.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{navLinks.classList.remove("open");menuBtn.setAttribute("aria-expanded","false");menuBtn.innerHTML='<i class="fa-solid fa-bars"></i>'}));
 if("IntersectionObserver"in window){const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add("visible");observer.unobserve(e.target)}}),{threshold:.07});document.querySelectorAll(".fade").forEach(el=>observer.observe(el))}else{document.querySelectorAll(".fade").forEach(el=>el.classList.add("visible"))}
-// Original | English: English opens the site through Google Translate, so every page you visit stays translated
-(function(){
- const original=document.getElementById("langOriginal"),english=document.getElementById("langEnglish");
- const translated=location.hostname.endsWith(".translate.goog");
- if(translated){english.classList.add("active");original.classList.remove("active");english.setAttribute("aria-pressed","true");original.setAttribute("aria-pressed","false")}
- english.addEventListener("click",()=>{if(translated)return;location.href="https://orderitalianocom-github-io.translate.goog"+location.pathname+"?_x_tr_sl=auto&_x_tr_tl=en&_x_tr_hl=en"+location.hash});
- original.addEventListener("click",()=>{if(!translated)return;location.href="https://orderitalianocom.github.io"+location.pathname+location.hash});
-})();

@@ -116,7 +116,3 @@ footer{border-top:1px solid var(--line);padding:25px 0;color:#77717f;font-size:1
 .topics li>a:before,.topics li>span:before{content:"";width:7px;height:7px;flex:none;border-radius:50%;background:#ff397f}
 .topics li>a:after{content:"›";margin-left:auto;color:#9878ff;font-size:22px;line-height:1}
 .topics{padding-left:0}
-.lang-switch{position:fixed;top:18px;left:14px;z-index:30;display:flex;gap:2px;padding:4px;border-radius:30px;background:rgba(19,16,25,.94);border:1px solid var(--line);box-shadow:0 6px 20px #0008}
-.lang-switch button{border:0;background:none;color:var(--muted);font-size:12px;font-weight:700;padding:6px 12px;border-radius:20px;cursor:pointer}
-.lang-switch button.active{background:linear-gradient(100deg,#5935f5,#804cff);color:#fff}
-@media(max-width:800px){.lang-switch{top:14px}}

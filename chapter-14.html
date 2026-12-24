@@ -49,14 +49,14 @@ const R=[
 ["Hot Chocolate","Coffee ছাড়া গরম chocolate পানীয়।","8 oz","Chocolate sauce ৩০g|দুধ ২০০ml","Cup-এ sauce দাও|অল্প গরম দুধে গলাও|বাকি দুধ ঢালো","শিশুদের জন্য কম গরম করে দাও।"],
 ["Red Eye","Filter coffee-তে এক shot espresso।","10 oz","Filter coffee ৮ oz|Espresso ১ shot","Cup-এ filter coffee নাও|Espresso যোগ করো","Caffeine বেশি, গ্রাহককে জানাও।"],
 ["Black Eye","Filter coffee-তে দুই shot espresso।","10 oz","Filter coffee ৭–৮ oz|Espresso ২ shot","Cup-এ filter coffee নাও|দুই shot যোগ করো","Caffeine অনেক বেশি, গ্রাহককে জানাও।"],
-["Black Coffee","দুধ ছাড়া সাধারণ brewed coffee।","8 oz","Coffee ১৫g|পানি ২৪০ml, ৯২–৯৪°C","Filter-এ coffee দাও|পানি দিয়ে brew করো","তাজা বানিয়ে দাও।"],
-["Arabic Coffee","এলাচ দেওয়া হালকা রোস্টের coffee (Gahwa)।","2 oz","Arabic coffee ২০g|পানি ৫০০ml|এলাচ গুঁড়ো, চাইলে জাফরান","পানিতে coffee দিয়ে ১০–১২ মিনিট মৃদু আঁচে রাখো|এলাচ দিয়ে আরও ২–৩ মিনিট রাখো|থিতিয়ে flask-এ ঢালো","খেজুরের সাথে পরিবেশন করো; কাপ অল্প ভরো।"],
-["French Press Coffee","ভিজিয়ে বানানো ভারী body-র coffee।","8 oz","Coffee ১৫g (মোটা grind)|পানি ২৪০ml","Coffee ও গরম পানি দাও|৪ মিনিট রাখো|ধীরে plunger চাপো","বানানোর পর সাথে সাথে ঢেলে নাও।"],
-["Turkish Coffee","Cezve-তে বানানো ঘন, না-ছাঁকা coffee।","3 oz","Coffee ৭g (খুব মিহি)|পানি ৭০ml|চিনি ইচ্ছামতো","সব cezve-তে মেশাও|মৃদু আঁচে গরম করো|ফেনা উঠলে ফুটে ওঠার আগে নামাও|ঢেলে ১–২ মিনিট রাখো","গরম করার সময় আর নাড়বে না।"]
+["Black Coffee"],
+["Arabic Coffee"],
+["French Press Coffee"],
+["Turkish Coffee"]
 ];
 const bn=n=>String(n).replace(/\d/g,d=>"০১২৩৪৫৬৭৮৯"[d]);
 const li=s=>s.split("|").map(x=>"<li>"+x+"</li>").join("");
-document.getElementById("list").innerHTML=R.map((r,i)=>`<section><span class="num">${bn(i+1)}</span><h2>${r[0]}</h2><p><b>${r[1]}</b></p><p>Cup: <b>${r[2]}</b></p><h3>উপকরণ</h3><ul>${li(r[3])}</ul><h3>বানানোর ধাপ</h3><ol>${li(r[4])}</ol><p>💡 <b>বারিস্তা টিপস:</b> ${r[5]}</p></section>`).join("");
+document.getElementById("list").innerHTML=R.map((r,i)=>r.length<2?`<section><span class="num">${bn(i+1)}</span><h2>${r[0]}</h2></section>`:`<section><span class="num">${bn(i+1)}</span><h2>${r[0]}</h2><p><b>${r[1]}</b></p><p>Cup: <b>${r[2]}</b></p><h3>উপকরণ</h3><ul>${li(r[3])}</ul><h3>বানানোর ধাপ</h3><ol>${li(r[4])}</ol><p>💡 <b>বারিস্তা টিপস:</b> ${r[5]}</p></section>`).join("");
 </script>
 </body>
 </html>

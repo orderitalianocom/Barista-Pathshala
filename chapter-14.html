@@ -50,13 +50,13 @@ const R=[
 ["Red Eye","Filter coffee-তে এক shot espresso।","10 oz","Filter coffee 8 oz|Espresso 1 shot","Cup-এ filter coffee নাও|Espresso যোগ করো","Caffeine বেশি, গ্রাহককে জানাও।"],
 ["Black Eye","Filter coffee-তে দুই shot espresso।","10 oz","Filter coffee 7–8 oz|Espresso 2 shot","Cup-এ filter coffee নাও|দুই shot যোগ করো","Caffeine অনেক বেশি, গ্রাহককে জানাও।"],
 ["Black Coffee"],
-["Arabic Coffee"],
+["Arabic Coffee","এলাচ ও জাফরান দেওয়া Arabic coffee (batch)।","","Arabic Coffee 32g|Cardamom 16g|Saffron 1g|Water 800ml","৮০০ml Water নিয়ে বাটন চেপে standard temperature পর্যন্ত গরম করো|৩২g Arabic coffee দাও|Cook বাটন চেপে ১৫ মিনিট রাখো|Cardamom ও Saffron দিয়ে আরও ৫ মিনিট রাখো|Thermos-এ ঢেলে রাখো","Thermos-এর মুখ বন্ধ রাখলে coffee গরম থাকে।"],
 ["French Press Coffee"],
 ["Turkish Coffee"]
 ];
 const bn=n=>String(n).replace(/\d/g,d=>"০১২৩৪৫৬৭৮৯"[d]);
 const li=s=>s.split("|").map(x=>"<li>"+x+"</li>").join("");
-document.getElementById("list").innerHTML=R.map((r,i)=>r.length<2?`<section><span class="num">${bn(i+1)}</span><h2>${r[0]}</h2></section>`:`<section><span class="num">${bn(i+1)}</span><h2>${r[0]}</h2><p><b>${r[1]}</b></p><p>Cup: <b>${r[2]}</b></p><h3>উপকরণ</h3><ul>${li(r[3])}</ul><h3>বানানোর ধাপ</h3><ol>${li(r[4])}</ol><p>💡 <b>বারিস্তা টিপস:</b> ${r[5]}</p></section>`).join("");
+document.getElementById("list").innerHTML=R.map((r,i)=>r.length<2?`<section><span class="num">${bn(i+1)}</span><h2>${r[0]}</h2></section>`:`<section><span class="num">${bn(i+1)}</span><h2>${r[0]}</h2><p><b>${r[1]}</b></p>${r[2]?`<p>Cup: <b>${r[2]}</b></p>`:""}<h3>উপকরণ</h3><ul>${li(r[3])}</ul><h3>বানানোর ধাপ</h3><ol>${li(r[4])}</ol><p>💡 <b>বারিস্তা টিপস:</b> ${r[5]}</p></section>`).join("");
 </script>
 </body>
 </html>

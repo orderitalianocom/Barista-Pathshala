@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#070609">
+<title>Cold Coffee Recipes | The World of Coffee</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Space+Grotesk:wght@600;700&family=Noto+Sans+Bengali:wght@400;600;700&display=swap" rel="stylesheet">
+<style>:root{--bg:#070609;--panel:#111016;--purple:#6842ff;--purple2:#9878ff;--pink:#ff397f;--text:#f7f5fb;--line:#2a2532}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,"Noto Sans Bengali",sans-serif;background:var(--bg);color:#d6d1dc;line-height:1.8;font-size:15px}
+main{max-width:720px;margin:auto;padding:24px 18px 50px}
+h1,h2,h3{font-family:"Space Grotesk","Noto Sans Bengali",sans-serif;color:var(--text);line-height:1.3}
+h1{font-size:32px;margin:18px 0 4px}
+h2{font-size:21px}h3{font-size:15px;margin:12px 0 4px;color:var(--purple2)}
+a{color:var(--purple2);text-decoration:none;font-weight:700;font-size:13px}
+.eyebrow{color:var(--purple2);font-size:12px;font-weight:700;letter-spacing:2px;margin-top:22px}
+ul,ol{margin:0 0 10px 20px}li{padding:2px 0}b{color:var(--text)}
+section{position:relative;margin-top:52px;padding:40px 18px 14px;background:linear-gradient(145deg,var(--panel),#0d0b11);border:1px solid var(--line);border-radius:22px}
+section h2{text-align:center;margin-bottom:12px}
+section h2:after{content:"";display:block;width:54px;height:3px;border-radius:3px;margin:10px auto 0;background:linear-gradient(90deg,var(--purple),var(--pink))}
+.num{position:absolute;top:-24px;left:50%;transform:translateX(-50%);width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--purple),var(--pink));color:#fff;font-weight:700;font-size:18px;box-shadow:0 0 0 6px var(--bg),0 0 26px #6842ff99}
+.eyebrow,h1{text-align:center}
+</style>
+</head>
+<body>
+<main>
+<a href="index.html#roadmap">← সব অধ্যায়</a>
+<div class="eyebrow">CHAPTER 15</div>
+<h1>Cold Coffee Recipes</h1>
+<div id="list"></div>
+<p style="margin-top:34px;text-align:center"><a href="index.html#roadmap">← সব অধ্যায়ে ফিরে যান</a></p>
+</main>
+<script>
+// [নাম, পরিচয়, cup, উপকরণ, ধাপ, টিপস] — "|" দিয়ে আলাদা
+const R=[
+["Iced V60","বরফের উপর ফোঁটায় ফোঁটায় নামানো পরিষ্কার স্বাদের cold filter coffee।","12 oz","Coffee 20g (medium-fine)|Hot Water 180g, 92–94°C|Ice 120g (server)|V60 & Paper Filter|Extra Ice (cup)","Filter ধুয়ে সেই পানি ফেলে দাও|Server-এ ১২০g বরফ রাখো, উপরে V60 বসাও|৪০g পানি দিয়ে ৩০–৪৫ সেকেন্ড bloom করো|ধীরে গোল করে মোট ১৮০g পর্যন্ত ঢালো|২:৩০ মিনিটের কাছাকাছি শেষ হলে server ঘুরিয়ে মেশাও|বরফ ভরা cup-এ ঢালো","Hot V60-এর চেয়ে grind একটু মিহি রাখো, কারণ পানি কম।"],
+["Iced Latte","Espresso আর ঠান্ডা Milk।","12 oz","Coffee Beans 20g|Ratio 1:3|Milk 180ml|Ice Cubes 6–7 pcs","Cup-এ বরফ ও ১৮০ml Milk নাও|২০g bean grind করে distributor ও tamper দিয়ে চাপো|বাটন #৩ চেপে shot glass-এ double shot নাও (২৫–৩৫ সেকেন্ড)|Espresso Milk-এর উপরে ঢালো","গ্রাহক চাইলে ১ pump syrup বা sauce দাও।"],
+["Iced Spanish Latte","Condensed Milk ও caramel-এর মিষ্টি iced latte।","12 oz","Coffee Beans 20g|Ratio 1:3|Condensed Milk 30g|Caramel Syrup 12g (1 pump)|Milk 160ml|Ice Cubes 6–7 pcs","Scale-এ cup রেখে zero করে ৩০g Condensed Milk দাও|১ pump caramel syrup দাও|২০g bean grind করে distributor ও tamper দিয়ে চাপো|বাটন #৩ চেপে shot glass-এ double shot নাও (২৫–৩৫ সেকেন্ড)|Espresso ঢেলে ভালো করে মেশাও|বরফ দাও, তারপর Milk ঢালো","বরফ দেওয়ার আগে মেশালে Condensed Milk তলায় জমে থাকে না।"],
+["Iced Americano","পানি আর espresso-র হালকা ঠান্ডা coffee।","12 oz","Coffee Beans 20g|Ratio 1:3|Water 180ml|Ice Cubes 6–7 pcs","Cup-এ বরফ নাও|১৮০ml পানি দাও|২০g bean grind করে distributor ও tamper দিয়ে চাপো|বাটন #৩ চেপে shot glass-এ double shot নাও (২৫–৩৫ সেকেন্ড)|Espresso উপরে ঢেলে মেশাও","আগে পানি, পরে espresso দিলে উপরে crema সুন্দর দেখায়।"],
+["Iced Shaken White Mocha","Shaker-এ ঝাঁকানো ক্রিমি white mocha।","12 oz","Coffee Beans 20g|Ratio 1:3|Condensed Milk 20g|Whipping Cream 20g|White Chocolate Sauce 2 pump|Milk 110ml|Ice Cubes 6–7 pcs","Scale-এ পরিষ্কার shaker রেখে zero করো|Condensed Milk, Whipping Cream ও sauce দাও|২০g bean grind করে distributor ও tamper দিয়ে চাপো|বাটন #৩ চেপে shot glass-এ double shot নাও (২৫–৩৫ সেকেন্ড)|Espresso ঢালো|২০g Milk ও বরফ দাও|সব মিশে যাওয়া পর্যন্ত ভালো করে shake করো|Cup-এ ঢেলে বাকি Milk দাও","Shaker-এর ঢাকনা ভালো করে চেপে ধরে shake করো।"],
+["Iced White Mocha","White chocolate দেওয়া iced coffee।","12 oz","Coffee Beans 20g|Ratio 1:3|White Chocolate Sauce 2 pump|Condensed Milk 15g|Milk 140ml|Ice Cubes 6–7 pcs","Scale-এ cup রেখে zero করে ১৫g Condensed Milk দাও|২ pump white chocolate sauce দাও|২০g bean grind করে distributor ও tamper দিয়ে চাপো|বাটন #৩ চেপে shot glass-এ double shot নাও (২৫–৩৫ সেকেন্ড)|Espresso ঢেলে ভালো করে মেশাও|বরফ দাও|Milk ঢেলে মেশাও","এটা বেশ মিষ্টি, extra sugar দিও না।"],
+["Iced Mocha","Chocolate আর espresso-র iced coffee।","12 oz","Coffee Beans 20g|Ratio 1:3|Chocolate Sauce 2 pump|Condensed Milk 15g|Milk 140ml|Ice Cubes 6–7 pcs","Scale-এ cup রেখে zero করে ১৫g Condensed Milk দাও|২ pump chocolate sauce দাও|২০g bean grind করে distributor ও tamper দিয়ে চাপো|বাটন #৩ চেপে shot glass-এ double shot নাও (২৫–৩৫ সেকেন্ড)|Espresso ঢেলে ভালো করে মেশাও|বরফ দাও|Milk ঢেলে মেশাও","Sauce গরম espresso-তে পুরো গলিয়ে তারপর বরফ দাও।"],
+["Chocolate Frappé","Coffee ছাড়া blended chocolate পানীয়।","12 oz","Chocolate Powder 60g|Chocolate Sauce 10g (drizzle)|Milk 110ml|Ice Cubes 12 pcs","Scale-এ jar রেখে zero করে Milk দাও|৬০g chocolate powder দাও|বরফ দাও|Blender-এ নং ৪ চাপো (২৫ সেকেন্ড)|Cup-এ drizzle দাও|Blend ঝাঁকিয়ে cup-এ ঢালো","Blender চালুর আগে ঢাকনা ঠিকমতো লেগেছে কিনা দেখো।"],
+["Caramel Frappé","Caramel আর espresso-র blended coffee।","12 oz","Coffee Beans 20g|Ratio 1:3|Caramel Powder 60g|Caramel Sauce 10g (drizzle)|Milk 60ml|Ice Cubes 10 pcs","Scale-এ jar রেখে zero করে Milk দাও|৬০g caramel powder দাও|২০g bean grind করে distributor ও tamper দিয়ে চাপো|বাটন #৩ চেপে shot glass-এ double shot নাও (২৫–৩৫ সেকেন্ড)|Espresso ও বরফ দাও|Blender-এ নং ৪ চাপো (২৫ সেকেন্ড)|Cup-এ drizzle দাও|Blend ঝাঁকিয়ে cup-এ ঢালো","বরফ গুনে দাও, বেশি হলে স্বাদ পাতলা হয়।"],
+["Mocha Frappé","Chocolate আর espresso-র blended coffee।","12 oz","Coffee Beans 20g|Ratio 1:3|Chocolate Powder 60g|Chocolate Sauce 10g (drizzle)|Milk 60ml|Ice Cubes 10 pcs","Scale-এ jar রেখে zero করে Milk দাও|৬০g chocolate powder দাও|২০g bean grind করে distributor ও tamper দিয়ে চাপো|বাটন #৩ চেপে shot glass-এ double shot নাও (২৫–৩৫ সেকেন্ড)|Espresso ঢালো|বরফ দাও|Blender-এ নং ৪ চাপো (২৫ সেকেন্ড)|Cup-এ drizzle দাও|Blend ঝাঁকিয়ে cup-এ ঢালো","Blend হয়ে গেলে সাথে সাথে পরিবেশন করো।"],
+["Iced Red Eye","ঠান্ডা filter coffee-তে এক shot espresso।","12 oz","Filter Coffee 8 oz (chilled)|Espresso 1 shot|Ice Cubes 6–7 pcs","Cup-এ বরফ নাও|ঠান্ডা filter coffee ঢালো|Espresso যোগ করে মেশাও","Caffeine বেশি, গ্রাহককে জানাও।"],
+["Iced Black Eye","ঠান্ডা filter coffee-তে দুই shot espresso।","12 oz","Filter Coffee 7 oz (chilled)|Espresso 2 shots|Ice Cubes 6–7 pcs","Cup-এ বরফ নাও|ঠান্ডা filter coffee ঢালো|দুই shot যোগ করে মেশাও","Caffeine অনেক বেশি, গ্রাহককে জানাও।"],
+["Cold Brew","ঠান্ডা পানিতে দীর্ঘ সময় ভিজিয়ে বানানো মসৃণ coffee।","12 oz","Coffee 100g (coarse)|Cold Water 1000ml|Ice Cubes","Coffee ও পানি পরিষ্কার jar-এ মেশাও|ঢেকে fridge-এ ১২–১৬ ঘণ্টা রাখো|Paper filter দিয়ে ছেঁকে নাও|বরফ ভরা cup-এ সমান পরিমাণ concentrate ও পানি দাও","Jar-এ তারিখ লিখে রাখো, fridge-এ রেখে ৫ দিনের মধ্যে শেষ করো।"]
+];
+const bn=n=>String(n).replace(/\d/g,d=>"০১২৩৪৫৬৭৮৯"[d]);
+const li=s=>s.split("|").map(x=>"<li>"+x+"</li>").join("");
+document.getElementById("list").innerHTML=R.map((r,i)=>r.length<2?`<section><span class="num">${bn(i+1)}</span><h2>${r[0]}</h2></section>`:`<section><span class="num">${bn(i+1)}</span><h2>${r[0]}</h2><p><b>${r[1]}</b></p><p>Cup: <b>${r[2]}</b></p><h3>উপকরণ</h3><ul>${li(r[3])}</ul><h3>বানানোর ধাপ</h3><ol>${li(r[4])}</ol><p>💡 <b>বারিস্তা টিপস:</b> ${r[5]}</p></section>`).join("");
+</script>
+</body>
+</html>

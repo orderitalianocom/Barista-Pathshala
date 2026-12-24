@@ -21,6 +21,7 @@ section h2{text-align:center;margin-bottom:12px}
 section h2:after{content:"";display:block;width:54px;height:3px;border-radius:3px;margin:10px auto 0;background:linear-gradient(90deg,var(--purple),var(--pink))}
 .num{position:absolute;top:-24px;left:50%;transform:translateX(-50%);width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--purple),var(--pink));color:#fff;font-weight:700;font-size:18px;box-shadow:0 0 0 6px var(--bg),0 0 26px #6842ff99}
 .eyebrow,h1{text-align:center}
+[id^="t"]{scroll-margin-top:42px}
 </style>
 </head>
 <body>
@@ -56,7 +57,8 @@ const R=[
 ];
 const bn=n=>String(n).replace(/\d/g,d=>"০১২৩৪৫৬৭৮৯"[d]);
 const li=s=>s.split("|").map(x=>"<li>"+x+"</li>").join("");
-document.getElementById("list").innerHTML=R.map((r,i)=>r.length<2?`<section><span class="num">${bn(i+1)}</span><h2>${r[0]}</h2></section>`:`<section><span class="num">${bn(i+1)}</span><h2>${r[0]}</h2><p><b>${r[1]}</b></p>${r[2]?`<p>Cup: <b>${r[2]}</b></p>`:""}<h3>উপকরণ</h3><ul>${li(r[3])}</ul><h3>বানানোর ধাপ</h3><ol>${li(r[4])}</ol><p>💡 <b>বারিস্তা টিপস:</b> ${r[5]}</p></section>`).join("");
+document.getElementById("list").innerHTML=R.map((r,i)=>r.length<2?`<section id="t${i+1}"><span class="num">${bn(i+1)}</span><h2>${r[0]}</h2></section>`:`<section id="t${i+1}"><span class="num">${bn(i+1)}</span><h2>${r[0]}</h2><p><b>${r[1]}</b></p>${r[2]?`<p>Cup: <b>${r[2]}</b></p>`:""}<h3>উপকরণ</h3><ul>${li(r[3])}</ul><h3>বানানোর ধাপ</h3><ol>${li(r[4])}</ol><p>💡 <b>বারিস্তা টিপস:</b> ${r[5]}</p></section>`).join("");
+if(location.hash){const e=document.getElementById(location.hash.slice(1));if(e)e.scrollIntoView()}
 </script>
 </body>
 </html>

@@ -129,6 +129,11 @@ footer{border-top:1px solid var(--line);padding:25px 0;color:#77717f;font-size:1
  .approach-copy,.approach-card{padding:23px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.fade{opacity:1;transform:none;transition:none}*{transition:none!important}}
+.topics li{list-style:none;padding:0;margin:0 0 8px}.topics li:before{display:none}
+.topics li>a,.topics li>span{display:flex;align-items:center;gap:10px;padding:10px 14px;background:#17141f;border:1px solid #2a2532;border-radius:12px;color:#d6d1dc;text-decoration:none}
+.topics li>a:before,.topics li>span:before{content:"";width:7px;height:7px;flex:none;border-radius:50%;background:#ff397f}
+.topics li>a:after{content:"›";margin-left:auto;color:#9878ff;font-size:22px;line-height:1}
+.topics{padding-left:0}
 </style>
 </head>
 <body>
@@ -231,14 +236,14 @@ curriculum.forEach((section,index)=>{
  section.chapters.forEach(ch=>{
   chapterNumber++;
   const item=document.createElement("div");item.className="chapter-item";
-  const row=document.createElement("button");row.type="button";row.className="chapter";if(!ch.page)row.setAttribute("aria-expanded","false");
+  const row=document.createElement("button");row.type="button";row.className="chapter";row.setAttribute("aria-expanded","false");
   const no=document.createElement("span");no.className="chapter-no";no.textContent=String(chapterNumber).padStart(2,"0");
   const title=document.createElement("span");title.className="chapter-name";title.textContent=ch.name;
   const arrow=document.createElement("i");arrow.className="fa-solid fa-chevron-right chapter-arrow";
   row.append(no,title,arrow);
   const topics=document.createElement("ul");topics.className="topics";
-  ch.topics.forEach(t=>{const li=document.createElement("li");li.textContent=t;topics.appendChild(li)});
-  row.addEventListener("click",()=>{if(ch.page){location.href=ch.page;return}const open=item.classList.toggle("open");row.setAttribute("aria-expanded",String(open))});
+  ch.topics.forEach((t,k)=>{const li=document.createElement("li"),el=document.createElement(ch.page?"a":"span");el.textContent=t;if(ch.page)el.href=ch.page+"#t"+(k+1);li.appendChild(el);topics.appendChild(li)});
+  row.addEventListener("click",()=>{const open=item.classList.toggle("open");row.setAttribute("aria-expanded",String(open))});
   item.append(row,topics);
   list.appendChild(item);
  });

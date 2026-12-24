@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#070609">
+<title>Hot Coffee Recipes | The World of Coffee</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Space+Grotesk:wght@600;700&family=Noto+Sans+Bengali:wght@400;600;700&display=swap" rel="stylesheet">
+<style>:root{--bg:#070609;--panel:#111016;--purple:#6842ff;--purple2:#9878ff;--pink:#ff397f;--text:#f7f5fb;--line:#2a2532}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,"Noto Sans Bengali",sans-serif;background:var(--bg);color:#d6d1dc;line-height:1.8;font-size:15px}
+main{max-width:720px;margin:auto;padding:24px 18px 50px}
+h1,h2,h3{font-family:"Space Grotesk","Noto Sans Bengali",sans-serif;color:var(--text);line-height:1.3}
+h1{font-size:32px;margin:18px 0 4px}
+h2{font-size:21px}h3{font-size:15px;margin:12px 0 4px;color:var(--purple2)}
+a{color:var(--purple2);text-decoration:none;font-weight:700;font-size:13px}
+.eyebrow{color:var(--purple2);font-size:12px;font-weight:700;letter-spacing:2px;margin-top:22px}
+ul,ol{margin:0 0 10px 20px}li{padding:2px 0}b{color:var(--text)}
+section{position:relative;margin-top:52px;padding:40px 18px 14px;background:linear-gradient(145deg,var(--panel),#0d0b11);border:1px solid var(--line);border-radius:22px}
+section h2{text-align:center;margin-bottom:12px}
+section h2:after{content:"";display:block;width:54px;height:3px;border-radius:3px;margin:10px auto 0;background:linear-gradient(90deg,var(--purple),var(--pink))}
+.num{position:absolute;top:-24px;left:50%;transform:translateX(-50%);width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--purple),var(--pink));color:#fff;font-weight:700;font-size:18px;box-shadow:0 0 0 6px var(--bg),0 0 26px #6842ff99}
+.eyebrow,h1{text-align:center}
+</style>
+</head>
+<body>
+<main>
+<a href="index.html#roadmap">← সব অধ্যায়</a>
+<div class="eyebrow">CHAPTER 14</div>
+<h1>Hot Coffee Recipes</h1>
+<div id="list"></div>
+<p style="margin-top:34px;text-align:center"><a href="index.html#roadmap">← সব অধ্যায়ে ফিরে যান</a></p>
+</main>
+<script>
+// [নাম, পরিচয়, cup, উপকরণ, ধাপ, টিপস] — "|" দিয়ে আলাদা
+const R=[
+["V60","হাতে ঢেলে বানানো পরিষ্কার স্বাদের filter coffee।","10 oz","Coffee ১৮g (medium-fine)|পানি ২৭০g, ৯২–৯৪°C|V60 ও paper filter","Filter ধুয়ে নাও, পানি ফেলে দাও|Coffee দিয়ে ৪০–৫০g পানিতে ৩০–৪৫ সেকেন্ড bloom করো|ধীরে গোল করে ২৭০g পর্যন্ত ঢালো|২:৩০–৩:০০ মিনিটে শেষ করো","টক হলে grind মিহি, তেতো হলে মোটা করো।"],
+["Espresso","চাপে বানানো ঘন coffee, অনেক পানীয়ের ভিত্তি।","2–3 oz","Coffee ১৮g|Yield প্রায় ৩৬g","Dose ওজন করো|সমান করে tamp করো|২৫–৩০ সেকেন্ড extract করো","চাখার আগে চামচ দিয়ে নেড়ে নাও।"],
+["Espresso Macchiato","অল্প ফোম দেওয়া espresso।","2–3 oz","Espresso ৩৬g|দুধের ফোম ১–২ চামচ","Espresso extract করো|দুধ স্টিম করো|মাঝখানে ফোম দাও","দুধ বেশি দিও না।"],
+["Café Latte","বেশি দুধের মোলায়েম coffee।","8 oz","Espresso ৩৬g|দুধ ১৮০–২০০ml","Espresso extract করো|মাঝারি microfoam বানাও|ধীরে ঢালো","ফোম প্রায় ১ সেমি রাখো।"],
+["Cappuccino","বেশি ফোমের coffee।","6 oz","Espresso ৩৬g|দুধ ১২০ml","Espresso extract করো|বেশি বাতাস নিয়ে ঘন ফোম বানাও|ঢালো","ফোম হবে মসৃণ, বড় বুদবুদ ছাড়া।"],
+["Spanish Latte","Condensed milk দেওয়া মিষ্টি latte।","8 oz","Espresso ৩৬g|Condensed milk ২০–২৫g|দুধ ১৫০ml","Cup-এ condensed milk দাও|Espresso দিয়ে মেশাও|স্টিম করা দুধ ঢালো","মিষ্টি মেপে দাও।"],
+["Flat White","পাতলা microfoam-এর coffee।","6 oz","Espresso ৩৬g|দুধ ১২০–১৩০ml","Espresso extract করো|অল্প বাতাসে microfoam বানাও|ধীরে ঢালো","Whole milk সবচেয়ে ভালো।"],
+["Cortado","Espresso ও দুধ প্রায় সমান।","4 oz","Espresso ৩৬g|দুধ ৪০–৬০ml","Espresso extract করো|দুধ হালকা স্টিম করো|ঢালো","ফোম খুব অল্প রাখো।"],
+["Americano","গরম পানি মেশানো espresso।","8 oz","Espresso ৩৬g|গরম পানি ১৫০–১৮০ml","Cup-এ পানি দাও|উপরে espresso দাও","আগে পানি দিলে crema ভালো থাকে।"],
+["Lungo","বেশি পানি দিয়ে লম্বা extraction।","4 oz","Coffee ১৮g|Yield ৫৪–৭২g","Grind একটু মোটা করো|৩৫–৪৫ সেকেন্ড extract করো","পানি যোগ করা Americano থেকে এটা আলাদা।"],
+["Mocha","Espresso, chocolate আর দুধ।","8 oz","Espresso ৩৬g|Chocolate sauce ১৫–২০g|দুধ ১৫০–১৬০ml","Sauce-এর উপর espresso নাও|মেশাও|স্টিম করা দুধ ঢালো","Sauce পুরো গলিয়ে তারপর দুধ দাও।"],
+["White Mocha","White chocolate দেওয়া mocha।","8 oz","Espresso ৩৬g|White chocolate sauce ২০g|দুধ ১৫০–১৬০ml","Sauce ও espresso মেশাও|স্টিম করা দুধ ঢালো","এটা বেশি মিষ্টি, sauce মেপে দাও।"],
+["Hot Chocolate","Coffee ছাড়া গরম chocolate পানীয়।","8 oz","Chocolate sauce ৩০g|দুধ ২০০ml","Cup-এ sauce দাও|অল্প গরম দুধে গলাও|বাকি দুধ ঢালো","শিশুদের জন্য কম গরম করে দাও।"],
+["Red Eye","Filter coffee-তে এক shot espresso।","10 oz","Filter coffee ৮ oz|Espresso ১ shot","Cup-এ filter coffee নাও|Espresso যোগ করো","Caffeine বেশি, গ্রাহককে জানাও।"],
+["Black Eye","Filter coffee-তে দুই shot espresso।","10 oz","Filter coffee ৭–৮ oz|Espresso ২ shot","Cup-এ filter coffee নাও|দুই shot যোগ করো","Caffeine অনেক বেশি, গ্রাহককে জানাও।"],
+["Black Coffee","দুধ ছাড়া সাধারণ brewed coffee।","8 oz","Coffee ১৫g|পানি ২৪০ml, ৯২–৯৪°C","Filter-এ coffee দাও|পানি দিয়ে brew করো","তাজা বানিয়ে দাও।"],
+["Arabic Coffee","এলাচ দেওয়া হালকা রোস্টের coffee (Gahwa)।","2 oz","Arabic coffee ২০g|পানি ৫০০ml|এলাচ গুঁড়ো, চাইলে জাফরান","পানিতে coffee দিয়ে ১০–১২ মিনিট মৃদু আঁচে রাখো|এলাচ দিয়ে আরও ২–৩ মিনিট রাখো|থিতিয়ে flask-এ ঢালো","খেজুরের সাথে পরিবেশন করো; কাপ অল্প ভরো।"],
+["French Press Coffee","ভিজিয়ে বানানো ভারী body-র coffee।","8 oz","Coffee ১৫g (মোটা grind)|পানি ২৪০ml","Coffee ও গরম পানি দাও|৪ মিনিট রাখো|ধীরে plunger চাপো","বানানোর পর সাথে সাথে ঢেলে নাও।"],
+["Turkish Coffee","Cezve-তে বানানো ঘন, না-ছাঁকা coffee।","3 oz","Coffee ৭g (খুব মিহি)|পানি ৭০ml|চিনি ইচ্ছামতো","সব cezve-তে মেশাও|মৃদু আঁচে গরম করো|ফেনা উঠলে ফুটে ওঠার আগে নামাও|ঢেলে ১–২ মিনিট রাখো","গরম করার সময় আর নাড়বে না।"]
+];
+const bn=n=>String(n).replace(/\d/g,d=>"০১২৩৪৫৬৭৮৯"[d]);
+const li=s=>s.split("|").map(x=>"<li>"+x+"</li>").join("");
+document.getElementById("list").innerHTML=R.map((r,i)=>`<section><span class="num">${bn(i+1)}</span><h2>${r[0]}</h2><p><b>${r[1]}</b></p><p>Cup: <b>${r[2]}</b></p><h3>উপকরণ</h3><ul>${li(r[3])}</ul><h3>বানানোর ধাপ</h3><ol>${li(r[4])}</ol><p>💡 <b>বারিস্তা টিপস:</b> ${r[5]}</p></section>`).join("");
+</script>
+</body>
+</html>

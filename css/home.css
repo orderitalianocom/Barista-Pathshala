@@ -123,3 +123,5 @@ footer{border-top:1px solid var(--line);padding:25px 0;color:#77717f;font-size:1
  .hero{padding-top:calc(31.25vw - 85px)}
  .hero::before{height:auto;aspect-ratio:1375/860;background-size:100% auto;opacity:.9;-webkit-mask-image:linear-gradient(to bottom,#000 65%,transparent);mask-image:linear-gradient(to bottom,#000 65%,transparent)}
 }
+.hero-orbit{background:none;border:0;box-shadow:none}
+.hero-orbit::before{display:none}

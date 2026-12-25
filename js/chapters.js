@@ -33,3 +33,17 @@ const curriculum=[
   {name: "Final Barista Examination", page: "chapter-19.html", topics: ["Written Test", "Coffee Knowledge Test", "Espresso Practical Test", "Milk Steaming Test", "Latte Art Test", "Speed & Accuracy Test"]}
  ]}
 ];
+
+// Preload: after the home page has loaded, fetch every chapter's images into the browser cache
+window.addEventListener("load", async () => {
+  if (navigator.connection && navigator.connection.saveData) return; // respect Data Saver
+  for (const chapter of curriculum.flatMap(part => part.chapters)) {
+    if (!chapter.page) continue;
+    try {
+      const res = await fetch(chapter.page);
+      if (!res.ok) continue;
+      const doc = new DOMParser().parseFromString(await res.text(), "text/html");
+      doc.querySelectorAll("img[src]").forEach(img => { new Image().src = img.getAttribute("src"); });
+    } catch (e) {}
+  }
+});

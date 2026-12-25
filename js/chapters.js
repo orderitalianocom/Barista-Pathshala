@@ -8,7 +8,7 @@ const curriculum=[
   {name:"Coffee Taste & Aroma",page:"chapter-5.html",topics:["Acidity","Sweetness","Bitterness","Body","Aroma","Aftertaste","Coffee Cupping"]}
  ]},
  {title:"Coffee Equipment",bn:"কফি তৈরির যন্ত্রপাতি পরিচিতি ও ব্যবহার",chapters:[
-  {name:"Barista Tools পরিচিতি",page:"chapter-6.html",topics:["Espresso Machine","Coffee Grinder","Portafilter","Tamper","Distributor","Dosing Cup","Milk Pitcher","Knock Box","Digital Scale","Thermometer","Cleaning Brush"]},
+  {name:"Barista Tools পরিচিতি",page:"chapter-6.html",topics:["Espresso Machine","Coffee Grinder","Portafilter","Tamper","Distributor","Dosing Cup","Milk Pitcher","Knock Box","Digital Scale","Thermometer","Cleaning Brush","WDT Tool","Dosing Funnel","Tamping Mat","Puck Screen","Bottomless Portafilter","Shot Glass","Latte Art Pen","Pitcher Rinser","Group Head Brush","Blind Filter Basket","Barista Cleaning Cloth","Espresso Cleaning Detergent","Grinder Cleaning Brush","Digital Timer","Measuring Jigger","Cupping Spoon"]},
   {name:"Espresso Machine",page:"chapter-7.html",topics:["Espresso Machine কী?","Group Head","Portafilter Basket","Steam Wand","Boiler","Pressure Gauge","Hot Water Outlet","Machine চালু ও বন্ধ করার নিয়ম","Machine Cleaning"]},
   {name:"Coffee Grinder",page:"chapter-8.html",topics:["Coffee Grinder কী?","Grinder কীভাবে কাজ করে?","Burr Grinder","Blade Grinder","Fine Grinding","Medium Grinding","Coarse Grinding","Grind Size Adjustment","Grinder Calibration"]}
  ]},

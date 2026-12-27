@@ -25,7 +25,7 @@ const curriculum=[
   {name:"Coffee Ratio",page:"chapter-ratio.html",topics:["Ratio কী?","Ratio কেন দরকার?","Ratio কীভাবে বের করবে?","পানি কত লাগবে?","Coffee কত লাগবে?","Espresso Brew Ratio","Filter Coffee Ratio","Iced ও Cold Brew Ratio","Ratio বদলালে কী হয়?","নিজে Practice করো"]},
   {name:"Hot Coffee Recipes",page:"chapter-14.html",topics:["V60","Espresso","Espresso Macchiato","Café Latte","Cappuccino","Spanish Latte","Flat White","Cortado","Americano","Lungo","Mocha","White Mocha","Hot Chocolate","Red Eye","Black Eye","Coffee of the Day","Arabic Coffee","French Press Coffee","Turkish Coffee"]},
   {name:"Cold Coffee Recipes",page:"chapter-15.html",topics:["Iced V60","Iced Latte","Iced Spanish Latte","Iced Americano","Iced Shaken White Mocha","Iced White Mocha","Iced Mocha","Chocolate Frappé","Caramel Frappé","Mocha Frappé","Iced Red Eye","Iced Black Eye","Cold Brew"]},
-  {name:"Mojito Recipes",topics:["Classic Mojito","Strawberry Mojito","Blackberry Mojito","Blueberry Mojito","Raspberry Mojito","Passion Fruit Mojito"]}
+  {name:"Mojito Recipes",page:"chapter-16.html",topics:["Classic Mojito","Strawberry Mojito","Blackberry Mojito","Blueberry Mojito","Raspberry Mojito","Passion Fruit Mojito"]}
  ]},
  {title:"Practical Training & Final Assessment",bn:"হাতে-কলমে প্রশিক্ষণ ও চূড়ান্ত মূল্যায়ন",chapters:[
   {name: "Practical Training", page: "chapter-17.html", topics: ["Espresso তৈরি", "Cappuccino তৈরি", "Latte তৈরি", "Latte Art Practice", "Iced Coffee তৈরি", "Grinder Calibration"]},

@@ -8,7 +8,8 @@
 @media(max-width:800px){.theme-btn{position:fixed;top:12px;right:70px;z-index:30;margin:0;box-shadow:0 6px 20px #0004}}
 ${L}{--bg:#faf8fc;--panel:#ffffff;--panel2:#f4f1fa;--purple2:#5a36d6;--pink:#d91e63;--text:#19151f;--muted:#5f5a69;--line:#e2dcea;color-scheme:light}
 ${L} body{color:#2d2836}
-${L} main>section{background:#fff}
+${L} main>section,${L} #list>section{background:#fff}
+${L} .formula{background:#f4f1fa}
 ${L} header{background:#faf8fce8}
 ${L} .nav-links a{color:#453f50}
 ${L} .nav-links a:hover{color:#19151f}

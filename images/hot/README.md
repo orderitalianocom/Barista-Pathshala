@@ -2,22 +2,22 @@
 
 এই Folder-এ নিচের নামে ছবি আপলোড করুন (সবচেয়ে ভালো: চারকোনা / 1:1 মাপের JPG):
 
-- v60.jpg
-- espresso.jpg
-- espresso-macchiato.jpg
-- cafe-latte.jpg
-- cappuccino.jpg
-- spanish-latte.jpg
-- flat-white.jpg
-- cortado.jpg
-- americano.jpg
-- lungo.jpg
-- mocha.jpg
-- white-mocha.jpg
-- hot-chocolate.jpg
-- red-eye.jpg
-- black-eye.jpg
-- coffee-of-the-day.jpg
-- arabic-coffee.jpg
-- french-press-coffee.jpg
-- turkish-coffee.jpg
+- v60.webp
+- espresso.webp
+- espresso-macchiato.webp
+- cafe-latte.webp
+- cappuccino.webp
+- spanish-latte.webp
+- flat-white.webp
+- cortado.webp
+- americano.webp
+- lungo.webp
+- mocha.webp
+- white-mocha.webp
+- hot-chocolate.webp
+- red-eye.webp
+- black-eye.webp
+- coffee-of-the-day.webp
+- arabic-coffee.webp
+- french-press-coffee.webp
+- turkish-coffee.webp

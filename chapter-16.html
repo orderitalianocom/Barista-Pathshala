@@ -47,8 +47,8 @@ const R=[
 ];
 const bn=n=>String(n).replace(/\d/g,d=>"০১২৩৪৫৬৭৮৯"[d]);
 const li=a=>a.map(x=>"<li>"+x+"</li>").join("");
-// ছবির নাম: images/mojito/<recipe-নাম>.jpg (যেমন classic-mojito.jpg)
-const photo=n=>`<figure class="photo"><img src="images/mojito/${n.toLowerCase().replace(/[^a-z0-9]+/g,"-")}.jpg" alt="${n}" onerror="this.parentNode.remove()"></figure>`;
+// ছবির নাম: images/mojito/<recipe-নাম>.webp (যেমন classic-mojito.webp)
+const photo=n=>`<figure class="photo"><img loading="lazy" decoding="async" src="images/mojito/${n.toLowerCase().replace(/[^a-z0-9]+/g,"-")}.webp" alt="${n}" onerror="this.parentNode.remove()"></figure>`;
 document.getElementById("list").innerHTML=R.map((r,i)=>{
 const [name,intro,f]=r;
 const items=[f+" 30g","Lime Juice 25g","Mint Leaves 6–7 pcs","Soda 120g","Ice 180g","Cup: 14 oz"];

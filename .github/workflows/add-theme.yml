@@ -1,0 +1,21 @@
+name: Add theme script to pages
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/add-theme.yml']
+permissions:
+  contents: write
+jobs:
+  add:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          for f in chapter-*.html; do
+            grep -q 'js/theme.js' "$f" || sed -i 's#</head>#<script src="js/theme.js?v=2"></script>\n</head>#' "$f"
+          done
+          sed -i 's#js/theme.js?v=1#js/theme.js?v=2#' index.html
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "Add theme toggle to chapter pages"
+          git push

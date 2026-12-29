@@ -59,9 +59,9 @@ header{position:sticky;top:0;z-index:20;background:#08070be8;backdrop-filter:blu
 .module-count{font-size:10px;font-weight:700;color:#ff79a9;background:#ff397f13;border:1px solid #ff397f55;border-radius:20px;padding:5px 9px;white-space:nowrap}
 .chapter-list{padding:0 22px 15px}
 .chapter-item{border-top:1px solid #2a2532a8}
-.chapter{display:flex;align-items:center;gap:11px;padding:10px 0;width:100%;background:none;border:0;text-align:left;cursor:pointer;color:#d6d1dc;font-size:13px}
+.chapter{display:flex;align-items:center;gap:11px;padding:10px 0;width:100%;background:none;border:0;text-align:left;cursor:pointer;color:#d6d1dc;font-size:15px}
 .chapter-no{width:25px;height:25px;flex:none;display:grid;place-items:center;border-radius:8px;background:#1b1725;color:var(--purple2);font-size:10px;font-weight:700}
-.chapter-name{flex:1}
+.chapter-name{flex:1;font-weight:700}
 .chapter-arrow{color:#716b7b;font-size:11px;transition:.2s}
 .chapter:hover .chapter-name{color:#fff}
 .chapter:hover .chapter-arrow{color:var(--pink);transform:translateX(3px)}
@@ -109,7 +109,7 @@ footer{border-top:1px solid var(--line);padding:25px 0;color:#77717f;font-size:1
  .module-title h3{font-size:17px}
  .module-count{font-size:9px;padding:4px 7px}
  .chapter-list{padding:0 17px 12px}
- .chapter{font-size:12px}
+ .chapter{font-size:15px}
  .topics{padding-left:30px}
  .approach-copy,.approach-card{padding:23px}
 }

@@ -1,4 +1,4 @@
-// Dark / light mode toggle. Dark is the default; the choice is remembered in this browser.
+// Dark / light mode toggle. Light is the default; the choice is remembered in this browser.
 (()=>{
  const root=document.documentElement,L='html[data-theme="light"]';
  const style=document.createElement("style");
@@ -26,8 +26,8 @@ ${L} .chapter-no{color:var(--purple2)}
 `;
  document.head.appendChild(style);
 
- let theme="dark",btn;
- const read=()=>{try{theme=localStorage.getItem("theme")==="light"?"light":"dark"}catch(e){}};
+ let theme="light",btn;
+ const read=()=>{try{theme=localStorage.getItem("theme")==="dark"?"dark":"light"}catch(e){}};
  const apply=()=>{
   root.dataset.theme=theme;
   const meta=document.querySelector('meta[name="theme-color"]');

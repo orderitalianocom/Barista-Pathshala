@@ -3,6 +3,7 @@
  const root=document.documentElement,L='html[data-theme="light"]';
  const style=document.createElement("style");
  style.textContent=`
+main>section[id],#list>section[id]{scroll-margin-top:48px}
 .theme-btn{width:46px;height:46px;margin-left:20px;border-radius:50%;background:var(--panel);border:1px solid var(--line);display:grid;place-items:center;font-size:20px;cursor:pointer}
 .theme-btn.floating{position:fixed;top:12px;right:14px;z-index:30;margin:0;box-shadow:0 6px 20px #0004}
 @media(max-width:800px){.theme-btn{position:fixed;top:12px;right:70px;z-index:30;margin:0;box-shadow:0 6px 20px #0004}}
@@ -40,6 +41,22 @@ ${L} .chapter-no{color:var(--purple2)}
  read();apply();
  // Pages restored with the back button pick up the latest choice.
  window.addEventListener("pageshow",()=>{read();apply()});
+
+ // Topic links (#t1, #t2...) should open at the top of the card (number + photo),
+ // so move an id that sits on a heading up to its section.
+ document.addEventListener("DOMContentLoaded",()=>{
+  document.querySelectorAll("section>h2[id]").forEach(h=>{
+   const card=h.parentElement;
+   if(card.id)return;
+   card.id=h.id;
+   h.removeAttribute("id");
+  });
+  const nav=performance.getEntriesByType("navigation")[0];
+  if(location.hash&&(!nav||nav.type==="navigate")){
+   const target=document.getElementById(location.hash.slice(1));
+   if(target)target.scrollIntoView({behavior:"instant"});
+  }
+ });
 
  document.addEventListener("DOMContentLoaded",()=>{
   const menu=document.getElementById("menuBtn");

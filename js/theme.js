@@ -27,10 +27,12 @@ ${L} .chapter-no{color:var(--purple2)}
 `;
  document.head.appendChild(style);
 
- // Bangla subtitles under English titles, on every page.
- const bangla=document.createElement("script");
- bangla.src="js/bangla.js?v=1";
- document.head.appendChild(bangla);
+ // English titles with Bangla underneath, on every page. Order matters.
+ ["js/bangla.js?v=1","js/titles.js?v=1"].forEach(src=>{
+  const s=document.createElement("script");
+  s.src=src;s.async=false;
+  document.head.appendChild(s);
+ });
 
  let theme="light",btn;
  const read=()=>{try{theme=localStorage.getItem("theme")==="dark"?"dark":"light"}catch(e){}};

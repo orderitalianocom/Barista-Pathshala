@@ -27,6 +27,11 @@ ${L} .chapter-no{color:var(--purple2)}
 `;
  document.head.appendChild(style);
 
+ // Bangla subtitles under English titles, on every page.
+ const bangla=document.createElement("script");
+ bangla.src="js/bangla.js?v=1";
+ document.head.appendChild(bangla);
+
  let theme="light",btn;
  const read=()=>{try{theme=localStorage.getItem("theme")==="dark"?"dark":"light"}catch(e){}};
  const apply=()=>{

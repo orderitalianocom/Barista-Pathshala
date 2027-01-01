@@ -34,6 +34,14 @@ ${L} .chapter-no{color:var(--purple2)}
   document.head.appendChild(s);
  });
 
+ // Drop an added Bangla line when the page already shows the same one next to the heading.
+ window.addEventListener("load",()=>{
+  document.querySelectorAll(".bn-sub").forEach(s=>{
+   const h=s.closest("h1,h2,h3");
+   if(h&&[...h.parentElement.children].some(c=>c!==h&&c.textContent.trim()===s.textContent.trim()))s.remove();
+  });
+ });
+
  let theme="light",btn;
  const read=()=>{try{theme=localStorage.getItem("theme")==="dark"?"dark":"light"}catch(e){}};
  const apply=()=>{

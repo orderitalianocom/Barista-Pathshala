@@ -23,7 +23,7 @@ const curriculum=[
  ]},
  {title:"Coffee Recipes",bn:"কফি ও পানীয়ের রেসিপি",chapters:[
   {name:"Coffee Ratio",page:"chapter-ratio.html",topics:["Ratio কী?","Ratio কেন দরকার?","Ratio কীভাবে বের করবে?","পানি কত লাগবে?","Coffee কত লাগবে?","Espresso Brew Ratio","Filter Coffee Ratio","Iced ও Cold Brew Ratio","Ratio বদলালে কী হয়?","নিজে Practice করো"]},
-  {name:"Hot Coffee Recipes",page:"chapter-14.html",topics:["V60","Ristretto","Espresso","Lungo","Espresso Macchiato","Café Latte","Cappuccino","Spanish Latte","Flat White","Cortado","Americano","Mocha","White Mocha","Hot Chocolate","Red Eye","Black Eye","Coffee of the Day","Arabic Coffee","French Press Coffee","Turkish Coffee"]},
+  {name:"Hot Coffee Recipes",page:"chapter-14.html",topics:["V60","Ristretto","Espresso","Lungo","Espresso Macchiato","Café Latte","Cappuccino","Spanish Latte","Flat White","Cortado","Americano","Long Black","Mocha","White Mocha","Hot Chocolate","Red Eye","Black Eye","Coffee of the Day","Arabic Coffee","French Press Coffee","Turkish Coffee"]},
   {name:"Cold Coffee Recipes",page:"chapter-15.html",topics:["Iced V60","Iced Latte","Iced Spanish Latte","Iced Americano","Iced Shaken White Mocha","Iced White Mocha","Iced Mocha","Chocolate Frappé","Caramel Frappé","Mocha Frappé","Iced Red Eye","Iced Black Eye","Cold Brew"]},
   {name:"Mojito Recipes",page:"chapter-16.html",topics:["Classic Mojito","Strawberry Mojito","Blackberry Mojito","Blueberry Mojito","Raspberry Mojito","Passion Fruit Mojito"]}
  ]},
@@ -34,9 +34,11 @@ const curriculum=[
  ]}
 ];
 
-// Bangla line for Ristretto in the home list.
+// Bangla lines for newer recipes in the home list.
 document.addEventListener("DOMContentLoaded",()=>{
+ const sub={"Ristretto":"রিস্ট্রেত্তো","Long Black":"লং ব্ল্যাক"};
  document.querySelectorAll(".topics a").forEach(a=>{
-  if(a.textContent.trim()==="Ristretto")a.insertAdjacentHTML("beforeend",'<span class="bn-sub" lang="bn">রিস্ট্রেত্তো</span>');
+  const s=sub[a.textContent.trim()];
+  if(s)a.insertAdjacentHTML("beforeend",`<span class="bn-sub" lang="bn">${s}</span>`);
  });
 });
